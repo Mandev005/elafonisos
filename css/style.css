@@ -1,0 +1,821 @@
+/* =========================================================
+   Elafonisos Travel Guide - main stylesheet
+   One stylesheet is shared by all five pages.
+   ========================================================= */
+
+
+/* ---------- 1. Colours and fonts (CSS variables) ----------
+   The colours come from the island itself:
+   turquoise sea, white sand and the summer sun.
+   Changing a value here changes it on every page. */
+:root {
+  --sea-dark: #0f5f68;
+  --sea: #1a8f9a;
+  --sea-light: #d8f1f3;
+  --sand: #f6efe2;
+  --sand-dark: #ead7b3;
+  --sun: #f2b84b;
+  --text: #1f2d31;
+  --text-soft: #52666b;
+  --white: #ffffff;
+
+  --font-heading: "DM Serif Display", Georgia, serif;
+  --font-body: "Nunito Sans", Arial, sans-serif;
+
+  --radius: 14px;
+  --shadow: 0 8px 24px rgba(15, 95, 104, 0.12);
+}
+
+
+/* ---------- 2. Basic settings ---------- */
+* {
+  box-sizing: border-box; /* padding is included in the width */
+}
+
+body {
+  margin: 0;
+  font-family: var(--font-body);
+  font-size: 1.05rem;
+  line-height: 1.65;
+  color: var(--text);
+  background-color: var(--white);
+}
+
+img {
+  max-width: 100%; /* images never overflow their box */
+  height: auto;    /* keeps the original proportions */
+  display: block;
+}
+
+/* When a link jumps to a section (e.g. attractions.html#simos),
+   leave room so the sticky menu does not cover the title */
+[id] {
+  scroll-margin-top: 90px;
+}
+
+h1, h2, h3 {
+  font-family: var(--font-heading);
+  font-weight: 400;
+  line-height: 1.2;
+  color: var(--sea-dark);
+  margin-top: 0;
+}
+
+h1 { font-size: 3rem; }
+h2 { font-size: 2.1rem; }
+h3 { font-size: 1.4rem; }
+
+a {
+  color: var(--sea);
+}
+
+a:hover {
+  color: var(--sea-dark);
+}
+
+/* A visible outline when someone uses the keyboard (Tab key) */
+a:focus-visible,
+button:focus-visible,
+input:focus-visible,
+select:focus-visible,
+textarea:focus-visible,
+summary:focus-visible {
+  outline: 3px solid var(--sun);
+  outline-offset: 3px;
+}
+
+/* Centres the content and limits its width */
+.container {
+  width: 100%;
+  max-width: 1100px;
+  margin: 0 auto;
+  padding: 0 20px;
+}
+
+/* "Skip to content" link: hidden until a keyboard user presses Tab */
+.skip-link {
+  position: absolute;
+  left: 12px;
+  top: -60px;
+  background: var(--sea-dark);
+  color: var(--white);
+  padding: 10px 16px;
+  border-radius: 8px;
+  z-index: 100;
+}
+
+.skip-link:focus {
+  top: 12px;
+}
+
+
+/* ---------- 3. Header and menu ---------- */
+.site-header {
+  position: sticky; /* the menu stays at the top while scrolling */
+  top: 0;
+  z-index: 10;
+  background-color: rgba(255, 255, 255, 0.96);
+  border-bottom: 1px solid var(--sand-dark);
+}
+
+.header-inner {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 20px;
+  padding-top: 12px;
+  padding-bottom: 12px;
+}
+
+.logo {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  text-decoration: none;
+  font-family: var(--font-heading);
+  font-size: 1.5rem;
+  color: var(--sea-dark);
+}
+
+.logo img {
+  width: 42px;
+  height: 42px;
+}
+
+.main-nav ul {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+}
+
+.main-nav a {
+  display: block;
+  padding: 8px 14px;
+  border-radius: 999px;
+  text-decoration: none;
+  font-weight: 700;
+  color: var(--text);
+}
+
+.main-nav a:hover {
+  background-color: var(--sea-light);
+  color: var(--sea-dark);
+}
+
+/* The page you are on gets a filled button */
+.main-nav a[aria-current="page"] {
+  background-color: var(--sea);
+  color: var(--white);
+}
+
+/* Hamburger button: hidden on big screens, shown on phones (see section 17).
+   The checkbox stays in the page (so the keyboard can reach it) but is invisible. */
+.menu-toggle {
+  position: absolute;
+  opacity: 0;
+  width: 1px;
+  height: 1px;
+}
+
+.menu-button {
+  display: none;
+}
+
+/* Text that only screen readers announce */
+.visually-hidden {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip: rect(0 0 0 0);
+  white-space: nowrap;
+}
+
+
+/* ---------- 4. Hero (big image at the top) ---------- */
+.hero {
+  min-height: 82vh;
+  display: flex;
+  align-items: center;
+  color: var(--white);
+  /* dark layer on top of the photo so the white text is readable */
+  background-image:
+    linear-gradient(rgba(10, 50, 56, 0.55), rgba(10, 50, 56, 0.25)),
+    url("../images/hero.jpg");
+  background-size: cover;
+  background-position: center;
+}
+
+.hero h1 {
+  color: var(--white);
+  font-size: 4rem;
+  margin-bottom: 10px;
+}
+
+.hero p {
+  font-size: 1.3rem;
+  max-width: 560px;
+}
+
+.eyebrow {
+  text-transform: uppercase;
+  letter-spacing: 0.15em;
+  font-size: 0.85rem;
+  font-weight: 700;
+  color: var(--sun);
+  margin-bottom: 8px;
+}
+
+/* Smaller hero for the inner pages */
+.page-hero {
+  padding: 110px 0 70px;
+  color: var(--white);
+  background-size: cover;
+  background-position: center;
+}
+
+.page-hero h1 {
+  color: var(--white);
+  margin-bottom: 8px;
+}
+
+.page-hero p {
+  font-size: 1.2rem;
+  max-width: 620px;
+  margin: 0;
+}
+
+/* Each inner page has its own photo */
+.page-hero--attractions {
+  background-image: linear-gradient(rgba(10, 50, 56, 0.6), rgba(10, 50, 56, 0.3)), url("../images/clear-water.jpg");
+}
+.page-hero--stay {
+  background-image: linear-gradient(rgba(10, 50, 56, 0.6), rgba(10, 50, 56, 0.3)), url("../images/village-harbour.jpg");
+}
+.page-hero--plan {
+  background-image: linear-gradient(rgba(10, 50, 56, 0.6), rgba(10, 50, 56, 0.3)), url("../images/simos-dunes.jpg");
+}
+.page-hero--contact {
+  background-image: linear-gradient(rgba(10, 50, 56, 0.6), rgba(10, 50, 56, 0.3)), url("../images/sunset.jpg");
+}
+
+
+/* ---------- 5. Buttons ---------- */
+.button {
+  display: inline-block;
+  padding: 12px 26px;
+  border-radius: 999px;
+  border: 2px solid var(--sun);
+  background-color: var(--sun);
+  color: var(--text);
+  font-family: var(--font-body);
+  font-size: 1rem;
+  font-weight: 700;
+  text-decoration: none;
+  cursor: pointer;
+}
+
+.button:hover {
+  background-color: #e5a52f;
+  border-color: #e5a52f;
+  color: var(--text);
+}
+
+.button--outline {
+  background-color: transparent;
+  border-color: var(--white);
+  color: var(--white);
+}
+
+.button--outline:hover {
+  background-color: var(--white);
+  border-color: var(--white);
+  color: var(--sea-dark);
+}
+
+.button-row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px;
+  margin-top: 28px;
+}
+
+
+/* ---------- 6. Sections ---------- */
+.section {
+  padding: 80px 0;
+}
+
+.section--sand {
+  background-color: var(--sand);
+}
+
+.section-intro {
+  max-width: 680px;
+  margin-bottom: 40px;
+  color: var(--text-soft);
+}
+
+.section-intro h2 {
+  margin-bottom: 10px;
+}
+
+
+/* ---------- 7. Quick facts strip ---------- */
+.facts {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+  gap: 20px;
+}
+
+.facts li {
+  background-color: var(--white);
+  border-radius: var(--radius);
+  padding: 24px;
+  box-shadow: var(--shadow);
+  text-align: center;
+}
+
+.facts strong {
+  display: block;
+  font-family: var(--font-heading);
+  font-weight: 400;
+  font-size: 2.4rem;
+  color: var(--sea);
+}
+
+
+/* ---------- 8. Cards (beaches, places to stay) ---------- */
+.cards {
+  display: grid;
+  /* as many columns as fit, each at least 260px wide */
+  grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+  gap: 28px;
+}
+
+.card {
+  background-color: var(--white);
+  border-radius: var(--radius);
+  overflow: hidden; /* keeps the photo inside the rounded corners */
+  box-shadow: var(--shadow);
+  display: flex;
+  flex-direction: column;
+}
+
+.card img {
+  width: 100%;
+  height: 210px;
+  object-fit: cover; /* crops the photo instead of stretching it */
+}
+
+.card-body {
+  padding: 22px 24px 26px;
+}
+
+.card-body p {
+  margin: 0 0 12px;
+  color: var(--text-soft);
+}
+
+/* Small labels like "Sandy" or "Family friendly" */
+.tags {
+  list-style: none;
+  padding: 0;
+  margin: 0;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+.tags li {
+  background-color: var(--sea-light);
+  color: var(--sea-dark);
+  font-size: 0.8rem;
+  font-weight: 700;
+  padding: 3px 12px;
+  border-radius: 999px;
+}
+
+
+/* ---------- 9. Image + text side by side ---------- */
+.split {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 48px;
+  align-items: center;
+}
+
+.split figure {
+  margin: 0;
+}
+
+.split img {
+  border-radius: var(--radius);
+  box-shadow: var(--shadow);
+}
+
+figcaption {
+  font-size: 0.9rem;
+  color: var(--text-soft);
+  margin-top: 10px;
+  font-style: italic;
+}
+
+/* Space between two image + text rows */
+.split + .split {
+  margin-top: 64px;
+}
+
+/* Swap the order on alternate rows */
+.split--reverse figure {
+  order: 2;
+}
+
+
+/* ---------- 10. Highlighted note ---------- */
+.note {
+  border-left: 5px solid var(--sun);
+  background-color: var(--sand);
+  padding: 16px 22px;
+  border-radius: 0 var(--radius) var(--radius) 0;
+  margin: 24px 0;
+}
+
+
+/* ---------- 11. Table (best time to visit) ---------- */
+.table-wrap {
+  overflow-x: auto; /* lets the table scroll sideways on small phones */
+}
+
+table {
+  width: 100%;
+  border-collapse: collapse;
+  background-color: var(--white);
+  border-radius: var(--radius);
+  overflow: hidden;
+  box-shadow: var(--shadow);
+}
+
+caption {
+  text-align: left;
+  font-weight: 700;
+  padding-bottom: 12px;
+  color: var(--text-soft);
+}
+
+th,
+td {
+  padding: 14px 18px;
+  text-align: left;
+  border-bottom: 1px solid var(--sand-dark);
+}
+
+thead th {
+  background-color: var(--sea);
+  color: var(--white);
+}
+
+tbody tr:nth-child(even) {
+  background-color: var(--sand);
+}
+
+.rating-best {
+  color: var(--sea);
+  font-weight: 700;
+}
+
+
+/* ---------- 12. Day-by-day plan ---------- */
+.itinerary {
+  list-style: none;
+  padding: 0;
+  margin: 0;
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+  gap: 24px;
+}
+
+.itinerary li {
+  background-color: var(--white);
+  border-top: 5px solid var(--sea);
+  border-radius: var(--radius);
+  padding: 24px;
+  box-shadow: var(--shadow);
+}
+
+.itinerary h3 {
+  margin-bottom: 8px;
+}
+
+
+/* ---------- 13. FAQ (details / summary) ---------- */
+.faq details {
+  background-color: var(--white);
+  border-radius: var(--radius);
+  box-shadow: var(--shadow);
+  margin-bottom: 14px;
+  padding: 0 22px;
+}
+
+.faq summary {
+  cursor: pointer;
+  font-weight: 700;
+  padding: 18px 0;
+}
+
+.faq details[open] summary {
+  color: var(--sea);
+}
+
+.faq details p {
+  margin-top: 0;
+  padding-bottom: 18px;
+  color: var(--text-soft);
+}
+
+
+/* ---------- 14. Contact form ---------- */
+.contact-layout {
+  display: grid;
+  grid-template-columns: 2fr 1fr;
+  gap: 48px;
+  align-items: start;
+}
+
+form {
+  background-color: var(--white);
+  border-radius: var(--radius);
+  box-shadow: var(--shadow);
+  padding: 32px;
+}
+
+fieldset {
+  border: none;
+  padding: 0;
+  margin: 0 0 24px;
+}
+
+legend {
+  font-family: var(--font-heading);
+  font-size: 1.4rem;
+  color: var(--sea-dark);
+  margin-bottom: 12px;
+}
+
+.form-row {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 18px;
+}
+
+.field {
+  margin-bottom: 18px;
+}
+
+.field label {
+  display: block;
+  font-weight: 700;
+  margin-bottom: 6px;
+}
+
+input[type="text"],
+input[type="email"],
+input[type="date"],
+input[type="number"],
+select,
+textarea {
+  width: 100%;
+  padding: 12px 14px;
+  border: 2px solid var(--sand-dark);
+  border-radius: 10px;
+  font-family: var(--font-body);
+  font-size: 1rem;
+  background-color: var(--white);
+}
+
+input:focus,
+select:focus,
+textarea:focus {
+  border-color: var(--sea);
+}
+
+.choice {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  margin-bottom: 6px;
+}
+
+.hint {
+  font-size: 0.9rem;
+  color: var(--text-soft);
+}
+
+.contact-info {
+  background-color: var(--sea-dark);
+  color: var(--white);
+  border-radius: var(--radius);
+  padding: 32px;
+}
+
+.contact-info h2 {
+  color: var(--white);
+  font-size: 1.6rem;
+}
+
+.contact-info a {
+  color: var(--sun);
+}
+
+
+/* ---------- 15. Call to action band ---------- */
+.cta {
+  background-color: var(--sea-dark);
+  color: var(--white);
+  text-align: center;
+}
+
+.cta h2 {
+  color: var(--white);
+}
+
+.cta p {
+  max-width: 560px;
+  margin: 0 auto;
+}
+
+.cta .button-row {
+  justify-content: center;
+}
+
+
+/* ---------- 16. Footer ---------- */
+.site-footer {
+  background-color: #0b3d43;
+  color: #c9e4e7;
+  padding: 48px 0 32px;
+  font-size: 0.95rem;
+}
+
+.footer-grid {
+  display: grid;
+  grid-template-columns: 2fr 1fr 1fr;
+  gap: 32px;
+}
+
+.site-footer h2 {
+  color: var(--white);
+  font-size: 1.2rem;
+}
+
+.site-footer ul {
+  list-style: none;
+  padding: 0;
+  margin: 0;
+}
+
+.site-footer a {
+  color: #c9e4e7;
+}
+
+.site-footer a:hover {
+  color: var(--sun);
+}
+
+.footer-bottom {
+  border-top: 1px solid rgba(255, 255, 255, 0.15);
+  margin-top: 32px;
+  padding-top: 20px;
+  font-size: 0.85rem;
+}
+
+
+/* ---------- 17. Tablets and phones ----------
+   Below 800px wide, side-by-side layouts become one column. */
+@media (max-width: 800px) {
+  h1 { font-size: 2.4rem; }
+  h2 { font-size: 1.8rem; }
+  .hero h1 { font-size: 2.8rem; }
+
+  /* --- Hamburger menu --- */
+  .header-inner {
+    flex-wrap: wrap; /* lets the open menu drop to a new line */
+    gap: 0;
+  }
+
+  /* The button with the three lines */
+  .menu-button {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 46px;
+    height: 46px;
+    border-radius: 12px;
+    cursor: pointer;
+  }
+
+  .menu-button:hover {
+    background-color: var(--sea-light);
+  }
+
+  /* The three lines: the middle one is the span, the other two are ::before and ::after */
+  .menu-icon,
+  .menu-icon::before,
+  .menu-icon::after {
+    display: block;
+    width: 24px;
+    height: 3px;
+    border-radius: 3px;
+    background-color: var(--sea-dark);
+    transition: transform 0.25s, background-color 0.25s;
+  }
+
+  .menu-icon {
+    position: relative;
+  }
+
+  .menu-icon::before,
+  .menu-icon::after {
+    content: "";
+    position: absolute;
+    left: 0;
+  }
+
+  .menu-icon::before { top: -8px; }
+  .menu-icon::after  { top: 8px; }
+
+  /* When the menu is open, the three lines turn into an X */
+  .menu-toggle:checked + .menu-button .menu-icon {
+    background-color: transparent;
+  }
+
+  .menu-toggle:checked + .menu-button .menu-icon::before {
+    transform: translateY(8px) rotate(45deg);
+  }
+
+  .menu-toggle:checked + .menu-button .menu-icon::after {
+    transform: translateY(-8px) rotate(-45deg);
+  }
+
+  /* Keyboard users see where they are */
+  .menu-toggle:focus-visible + .menu-button {
+    outline: 3px solid var(--sun);
+    outline-offset: 2px;
+  }
+
+  /* The menu is hidden until the checkbox is ticked */
+  .main-nav {
+    display: none;
+    width: 100%;
+  }
+
+  .menu-toggle:checked ~ .main-nav {
+    display: block;
+  }
+
+  .main-nav ul {
+    flex-direction: column;
+    gap: 4px;
+    padding: 12px 0 6px;
+  }
+
+  .main-nav a {
+    padding: 12px 16px;
+    border-radius: 12px;
+    font-size: 1.05rem;
+  }
+
+  .split,
+  .contact-layout,
+  .footer-grid,
+  .form-row {
+    grid-template-columns: 1fr;
+  }
+
+  .split--reverse figure {
+    order: 0;
+  }
+
+  .section {
+    padding: 56px 0;
+  }
+
+  .hero {
+    min-height: 70vh;
+  }
+
+  .page-hero {
+    padding: 70px 0 48px;
+  }
+
+  form,
+  .contact-info {
+    padding: 24px;
+  }
+}

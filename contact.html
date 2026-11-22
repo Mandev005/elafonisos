@@ -1,0 +1,156 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Contact | Elafonisos Travel Guide</title>
+  <meta name="description" content="Send us your questions about a holiday on Elafonisos and we will help you plan your trip.">
+  <link rel="icon" href="images/logo.svg" type="image/svg+xml">
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Serif+Display&family=Nunito+Sans:wght@400;700&display=swap" rel="stylesheet">
+
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+
+  <a class="skip-link" href="#main">Skip to content</a>
+
+  <header class="site-header">
+    <div class="container header-inner">
+      <a class="logo" href="index.html">
+        <img src="images/logo.svg" alt="" width="42" height="42">
+        Elafonisos
+      </a>
+      <!-- Menu button for phones: a hidden checkbox and its label.
+           Clicking the label ticks the checkbox, and CSS shows the menu. No JavaScript needed. -->
+      <input type="checkbox" id="menu-toggle" class="menu-toggle">
+      <label for="menu-toggle" class="menu-button">
+        <span class="menu-icon"></span>
+        <span class="visually-hidden">Menu</span>
+      </label>
+      <nav class="main-nav" aria-label="Main menu">
+        <ul>
+          <li><a href="index.html">Home</a></li>
+          <li><a href="attractions.html">Attractions</a></li>
+          <li><a href="stay.html">Where to Stay</a></li>
+          <li><a href="plan.html">Plan Your Trip</a></li>
+          <li><a href="contact.html" aria-current="page">Contact</a></li>
+        </ul>
+      </nav>
+    </div>
+  </header>
+
+  <main id="main">
+
+    <section class="page-hero page-hero--contact">
+      <div class="container">
+        <p class="eyebrow">Contact</p>
+        <h1>Plan your holiday with us</h1>
+        <p>Tell us about your trip and we will send you our best tips.</p>
+      </div>
+    </section>
+
+    <section class="section">
+      <div class="container contact-layout">
+
+        <!-- This site has no server, so the form simply opens the thank-you page.
+             On a real website, "action" would point to a server that saves or emails the message. -->
+        <form action="thank-you.html" method="get">
+
+          <fieldset>
+            <legend>About you</legend>
+            <div class="form-row">
+              <div class="field">
+                <label for="name">Full name</label>
+                <input type="text" id="name" name="name" autocomplete="name" required>
+              </div>
+              <div class="field">
+                <label for="email">Email</label>
+                <input type="email" id="email" name="email" autocomplete="email" required>
+              </div>
+            </div>
+          </fieldset>
+
+          <fieldset>
+            <legend>Your trip</legend>
+            <div class="form-row">
+              <div class="field">
+                <label for="arrival">Arrival date</label>
+                <input type="date" id="arrival" name="arrival">
+              </div>
+              <div class="field">
+                <label for="guests">Number of guests</label>
+                <input type="number" id="guests" name="guests" min="1" max="20" value="2">
+              </div>
+            </div>
+
+            <div class="field">
+              <label for="stay">Where would you like to stay?</label>
+              <select id="stay" name="stay">
+                <option value="">I don't know yet</option>
+                <option value="village">Rooms in the village</option>
+                <option value="beach">Studios near the beaches</option>
+                <option value="camping">Camping</option>
+                <option value="mainland">On the mainland</option>
+              </select>
+            </div>
+          </fieldset>
+
+          <fieldset>
+            <legend>What are you interested in?</legend>
+            <label class="choice"><input type="checkbox" name="interests" value="beaches"> Beaches and swimming</label>
+            <label class="choice"><input type="checkbox" name="interests" value="history"> History and Pavlopetri</label>
+            <label class="choice"><input type="checkbox" name="interests" value="food"> Food and tavernas</label>
+            <label class="choice"><input type="checkbox" name="interests" value="nature"> Nature and walks</label>
+          </fieldset>
+
+          <div class="field">
+            <label for="message">Your message</label>
+            <textarea id="message" name="message" rows="5" required></textarea>
+            <p class="hint">For example: &ldquo;We are a family of four. Which beach is best for small children?&rdquo;</p>
+          </div>
+
+          <button class="button" type="submit">Send message</button>
+        </form>
+
+        <aside class="contact-info">
+          <h2>Good to know</h2>
+          <p>We answer every message within two working days.</p>
+          <p>Ferry tickets are sold at the port of Pounta. We cannot book them for you.</p>
+          <p>Looking for ideas first? Read our <a href="plan.html">trip planner</a>.</p>
+        </aside>
+
+      </div>
+    </section>
+
+  </main>
+
+  <footer class="site-footer">
+    <div class="container">
+      <div class="footer-grid">
+        <div>
+          <h2>Elafonisos Travel Guide</h2>
+          <p>A small guide to a small island: beaches, sights and practical tips for your holiday.</p>
+        </div>
+        <div>
+          <h2>Explore</h2>
+          <ul>
+            <li><a href="attractions.html">Attractions</a></li>
+            <li><a href="stay.html">Where to Stay</a></li>
+            <li><a href="plan.html">Plan Your Trip</a></li>
+            <li><a href="contact.html">Contact</a></li>
+          </ul>
+        </div>
+        <div>
+          <h2>About this site</h2>
+          <p>A student project for an HTML course. It is not an official tourism website.</p>
+        </div>
+      </div>
+      <p class="footer-bottom">&copy; 2026 Manos Amariotakis. Photos: my own, Unsplash and Wikimedia Commons (<a href="credits.html">photo credits</a>).</p>
+    </div>
+  </footer>
+
+</body>
+</html>

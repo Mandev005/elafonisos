@@ -1,0 +1,175 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Elafonisos Travel Guide | White Sand and Turquoise Water</title>
+  <meta name="description" content="A travel guide to Elafonisos, a small Greek island in the southern Peloponnese: beaches, sights, where to stay and how to get there.">
+  <link rel="icon" href="images/logo.svg" type="image/svg+xml">
+
+  <!-- Fonts from Google Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Serif+Display&family=Nunito+Sans:wght@400;700&display=swap" rel="stylesheet">
+
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+
+  <a class="skip-link" href="#main">Skip to content</a>
+
+  <!-- ========== HEADER AND MENU (same on every page) ========== -->
+  <header class="site-header">
+    <div class="container header-inner">
+      <a class="logo" href="index.html">
+        <img src="images/logo.svg" alt="" width="42" height="42">
+        Elafonisos
+      </a>
+      <!-- Menu button for phones: a hidden checkbox and its label.
+           Clicking the label ticks the checkbox, and CSS shows the menu. No JavaScript needed. -->
+      <input type="checkbox" id="menu-toggle" class="menu-toggle">
+      <label for="menu-toggle" class="menu-button">
+        <span class="menu-icon"></span>
+        <span class="visually-hidden">Menu</span>
+      </label>
+      <nav class="main-nav" aria-label="Main menu">
+        <ul>
+          <li><a href="index.html" aria-current="page">Home</a></li>
+          <li><a href="attractions.html">Attractions</a></li>
+          <li><a href="stay.html">Where to Stay</a></li>
+          <li><a href="plan.html">Plan Your Trip</a></li>
+          <li><a href="contact.html">Contact</a></li>
+        </ul>
+      </nav>
+    </div>
+  </header>
+
+  <main id="main">
+
+    <!-- ========== HERO ========== -->
+    <section class="hero">
+      <div class="container">
+        <p class="eyebrow">Southern Peloponnese, Greece</p>
+        <h1>Elafonisos</h1>
+        <p>A small island of white sand dunes and turquoise water, only ten minutes by boat from the mainland.</p>
+        <div class="button-row">
+          <a class="button" href="attractions.html">Explore the beaches</a>
+          <a class="button button--outline" href="plan.html">Plan your trip</a>
+        </div>
+      </div>
+    </section>
+
+    <!-- ========== INTRODUCTION ========== -->
+    <section class="section">
+      <div class="container split">
+        <div>
+          <p class="eyebrow">Welcome</p>
+          <h2>Caribbean colours, Greek island life</h2>
+          <p>Elafonisos lies between the southern tip of the Peloponnese and the island of Kythira. It is small, quiet and easy to reach, yet its beaches are some of the best known in Greece.</p>
+          <p>Spend your mornings on long sandy beaches, your afternoons in the shade of the cedar trees and your evenings eating fresh fish by the little harbour.</p>
+          <p><a href="attractions.html">See what to do on the island &rarr;</a></p>
+        </div>
+        <figure>
+          <img src="images/village-harbour.jpg" alt="Fishing boats in the small harbour of Elafonisos village" width="1200" height="800">
+          <figcaption>The harbour of Elafonisos village, where the ferry arrives.</figcaption>
+        </figure>
+      </div>
+    </section>
+
+    <!-- ========== QUICK FACTS ========== -->
+    <section class="section section--sand" aria-labelledby="facts-title">
+      <div class="container">
+        <div class="section-intro">
+          <h2 id="facts-title">Elafonisos in numbers</h2>
+        </div>
+        <ul class="facts">
+          <li><strong>10 min</strong> by ferry from Pounta</li>
+          <li><strong>~5 h</strong> by car from Athens</li>
+          <li><strong>10 m</strong> high sand dunes at Simos</li>
+          <li><strong>5,000</strong> years old: the sunken town of Pavlopetri</li>
+        </ul>
+      </div>
+    </section>
+
+    <!-- ========== HIGHLIGHTS ========== -->
+    <section class="section">
+      <div class="container">
+        <div class="section-intro">
+          <p class="eyebrow">Highlights</p>
+          <h2>Three things you should not miss</h2>
+          <p>Elafonisos is small, so you can see all of this in a long weekend.</p>
+        </div>
+
+        <div class="cards">
+          <article class="card">
+            <img src="images/simos-beach.jpg" alt="Aerial view of the two turquoise bays of Simos beach" width="1200" height="800" loading="lazy">
+            <div class="card-body">
+              <h3>Simos beach</h3>
+              <p>Two sandy bays joined by dunes and cedar trees. The most famous beach of the island.</p>
+              <a href="attractions.html#simos">Read more</a>
+            </div>
+          </article>
+
+          <article class="card">
+            <img src="images/agios-spyridon.jpg" alt="The white church of Agios Spyridon on a tiny islet surrounded by turquoise sea" width="1200" height="800" loading="lazy">
+            <div class="card-body">
+              <h3>Agios Spyridon</h3>
+              <p>A white church on a tiny islet by the harbour, reached by a short footbridge.</p>
+              <a href="attractions.html#agios-spyridon">Read more</a>
+            </div>
+          </article>
+
+          <article class="card">
+            <img src="images/pounta-beach.jpg" alt="Shallow turquoise water in front of Pounta beach, where the ruins of Pavlopetri lie" width="1200" height="800" loading="lazy">
+            <div class="card-body">
+              <h3>Pavlopetri</h3>
+              <p>One of the oldest known underwater towns in the world, in the shallow water off Pounta beach.</p>
+              <a href="attractions.html#pavlopetri">Read more</a>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- ========== CALL TO ACTION ========== -->
+    <section class="section cta">
+      <div class="container">
+        <h2>Ready for the turquoise water?</h2>
+        <p>Find out when to go, how to get there and where to stay.</p>
+        <div class="button-row">
+          <a class="button" href="plan.html">Plan your trip</a>
+          <a class="button button--outline" href="contact.html">Ask us a question</a>
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- ========== FOOTER (same on every page) ========== -->
+  <footer class="site-footer">
+    <div class="container">
+      <div class="footer-grid">
+        <div>
+          <h2>Elafonisos Travel Guide</h2>
+          <p>A small guide to a small island: beaches, sights and practical tips for your holiday.</p>
+        </div>
+        <div>
+          <h2>Explore</h2>
+          <ul>
+            <li><a href="attractions.html">Attractions</a></li>
+            <li><a href="stay.html">Where to Stay</a></li>
+            <li><a href="plan.html">Plan Your Trip</a></li>
+            <li><a href="contact.html">Contact</a></li>
+          </ul>
+        </div>
+        <div>
+          <h2>About this site</h2>
+          <p>A student project for an HTML course. It is not an official tourism website.</p>
+        </div>
+      </div>
+      <p class="footer-bottom">&copy; 2026 Manos Amariotakis. Photos: my own, Unsplash and Wikimedia Commons (<a href="credits.html">photo credits</a>).</p>
+    </div>
+  </footer>
+
+</body>
+</html>
